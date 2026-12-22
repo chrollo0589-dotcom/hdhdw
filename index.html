@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10091c">
+<meta name="description" content="Ghost User Scanner — مولّد يوزرات ثلاثية ورباعية">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ghost User Scanner</title>
+<style>
+:root{--bg:#0c0713;--panel:#171022;--line:#6941a0;--purple:#a66aff;--light:#e7d5ff;--muted:#b7a2d1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#2a1643 0,transparent 42%),var(--bg);color:var(--light);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:14px 14px 34px}
+.hero{height:260px;border:1px solid #58377f;border-radius:22px;overflow:hidden;position:relative;background:#160d23;margin-bottom:14px}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.74}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,7,19,.1),rgba(12,7,19,.8))}
+.brand{position:absolute;z-index:1;left:18px;bottom:18px;text-align:left;direction:ltr;text-shadow:0 2px 12px #000}
+.brand h1{font-size:clamp(25px,7vw,42px);line-height:.95;margin:0;color:#c49aff;letter-spacing:1px}.brand p{margin:9px 0 0;font-size:12px;color:#f0e4ff}
+.panel{background:linear-gradient(145deg,rgba(32,20,48,.97),rgba(13,9,21,.98));border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 8px 30px #0005}
+h2{font-size:17px;margin:0 0 15px;color:#d8bcff}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.field{flex:1;min-width:110px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+input,select{width:100%;background:#100a19;color:#f1e5ff;border:1px solid #64418c;border-radius:12px;padding:12px;font-size:16px;outline:none}
+.segment{display:flex;gap:8px}.segment button{flex:1}
+button{border:1px solid #7147a6;border-radius:13px;padding:12px 15px;background:#241638;color:#eadbff;font-size:15px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.98)}button.primary{background:linear-gradient(110deg,#8247d5,#b77bff);color:#160d23;border:0}
+button.small{padding:8px 10px;font-size:12px}
+.platforms{display:flex;gap:10px;margin:14px 0}.platform{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;border:1px solid #68448f;border-radius:13px;padding:11px;background:#1c122a}
+.platform input{width:auto;accent-color:#ad79ff}.hint{font-size:12px;line-height:1.7;color:#bdaed0;margin:10px 0 0}
+.actions{display:flex;gap:9px;margin-top:13px}.actions button{flex:1}
+.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:9px;background:#100b19;border:1px solid #38264e;border-radius:12px;padding:10px}
+.user{direction:ltr;text-align:left;flex:1;font-family:ui-monospace,monospace;font-size:15px}
+.status{font-size:11px;border-radius:30px;padding:5px 8px;background:#4a3a5b;color:#e5d9f3;white-space:nowrap}
+.status.available{background:#174a37;color:#a8f0ca}.status.taken{background:#5b1e36;color:#ffc0d0}
+.item-actions{display:flex;gap:5px}.empty{text-align:center;color:#aa96c3;padding:18px}
+.notice{font-size:12px;line-height:1.7;color:#c9b9dc;border-right:3px solid #a66aff;padding:8px 10px;background:#1b1228;border-radius:8px}
+footer{text-align:center;color:#806a9d;font-size:11px;padding:16px}
+@media(max-width:420px){.hero{height:225px}.panel{padding:14px}.platforms{flex-direction:column}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<img src="assets/rukia-hero.png" alt="Rukia Kuchiki inspired artwork" onerror="this.style.display='none'">
+<div class="brand"><h1>GHOST<br>USER SCANNER</h1><p>Find. Check. Claim. ✦</p></div>
+</header>
+
+<section class="panel">
+<h2>✦ توليد اليوزرات</h2>
+<div class="row">
+ <div class="field"><label>طول اليوزر</label><div class="segment"><button id="len3" type="button">ثلاثي</button><button id="len4" class="primary" type="button">رباعي</button></div></div>
+ <div class="field"><label for="amount">الكمية</label><input id="amount" type="number" min="1" max="300" value="50"></div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="field"><label for="charset">نوع الأحرف</label><select id="charset"><option value="mix">حروف وأرقام</option><option value="letters">حروف فقط</option><option value="digits">أرقام فقط</option></select></div>
+ <div class="field"><label for="prefix">بادئة اختيارية</label><input id="prefix" maxlength="2" placeholder="مثال: x"></div>
+</div>
+<button class="primary" id="generate" style="width:100%;margin-top:14px">✧ ولّد اليوزرات</button>
+</section>
+
+<section class="panel">
+<h2>◉ المنصات</h2>
+<div class="platforms">
+<label class="platform"><input type="checkbox" id="tt" checked> TikTok</label>
+<label class="platform"><input type="checkbox" id="ig" checked> Instagram</label>
+</div>
+<div class="notice">الفحص الآلي المباشر غير موثوق من صفحة ثابتة؛ المنصتان لا توفران واجهة عامة مجانية تضمن توفر اليوزر. الأداة تفتح صفحة الحساب الرسمية لتتحقق بنفسك، ولا تعرض تخميناً على أنه متاح.</div>
+</section>
+
+<section class="panel">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">▥ النتائج <span id="count" style="color:#a98acb;font-size:12px">(0)</span></h2><button class="small" id="clear">مسح الكل</button></div>
+<div id="results" class="list" style="margin-top:13px"><div class="empty">ولّد يوزرات عشان تظهر هنا ✦</div></div>
+<div class="actions"><button id="copyAll">نسخ الكل</button><button id="save">حفظ TXT</button></div>
+</section>
+<footer>✦ GHOST SCANNER · RUKIA EDITION ✦</footer>
+</main>
+<script>
+let length=4, users=[];
+const $=id=>document.getElementById(id);
+function setLen(n){length=n;$('len3').classList.toggle('primary',n===3);$('len4').classList.toggle('primary',n===4)}
+$('len3').onclick=()=>setLen(3);$('len4').onclick=()=>setLen(4);
+function rand(n){const a=new Uint32Array(n);crypto.getRandomValues(a);return a}
+function generate(){
+ const amount=Math.max(1,Math.min(300,Number($('amount').value)||50));
+ const prefix=$('prefix').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0, length-1);
+ const chars=$('charset').value==='letters'?'abcdefghijklmnopqrstuvwxyz':$('charset').value==='digits'?'0123456789':'abcdefghijklmnopqrstuvwxyz0123456789';
+ const target=length-prefix.length; const out=new Set(); let seed=0;
+ while(out.size<amount && seed<amount*30){const r=rand(target);let s=prefix;for(let i=0;i<target;i++)s+=chars[r[i]%chars.length];out.add(s);seed++}
+ users=[...out].map(name=>({name,status:'unchecked'}));render();
+}
+function render(){
+ $('count').textContent=`(${users.length})`;
+ const root=$('results');root.innerHTML='';
+ if(!users.length){root.innerHTML='<div class="empty">ما فيه نتائج حالياً ✦</div>';return}
+ users.forEach((u,i)=>{
+  const row=document.createElement('div');row.className='item';
+  const name=document.createElement('div');name.className='user';name.textContent=u.name;
+  const status=document.createElement('span');status.className='status '+(u.status==='available'?'available':u.status==='taken'?'taken':'');status.textContent=u.status==='available'?'متاح (تحقق يدوي)':u.status==='taken'?'مستخدم':'غير مفحوص';
+  const actions=document.createElement('div');actions.className='item-actions';
+  const copy=document.createElement('button');copy.className='small';copy.textContent='نسخ';copy.onclick=()=>navigator.clipboard?.writeText(u.name);
+  const check=document.createElement('button');check.className='small';check.textContent='فتح';check.onclick=()=>openCheck(u.name);
+  const mark=document.createElement('button');mark.className='small';mark.textContent='✓';mark.title='علّم كمتاح بعد التحقق';mark.onclick=()=>{u.status='available';render()};
+  const taken=document.createElement('button');taken.className='small';taken.textContent='×';taken.title='علّم كمستخدم بعد التحقق';taken.onclick=()=>{u.status='taken';render()};
+  actions.append(copy,check,mark,taken);row.append(name,status,actions);root.append(row);
+ });
+}
+function openCheck(name){
+ const links=[];
+ if($('tt').checked)links.push('https://www.tiktok.com/@'+encodeURIComponent(name));
+ if($('ig').checked)links.push('https://www.instagram.com/'+encodeURIComponent(name)+'/');
+ if(!links.length){alert('اختر منصة واحدة على الأقل');return}
+ links.forEach((url,i)=>setTimeout(()=>window.open(url,'_blank','noopener'),i*350));
+}
+$('generate').onclick=generate;
+$('clear').onclick=()=>{users=[];render()};
+$('copyAll').onclick=()=>{if(users.length)navigator.clipboard?.writeText(users.map(x=>x.name).join('\\n'))};
+$('save').onclick=()=>{
+ if(!users.length)return;
+ const blob=new Blob([users.map(x=>`${x.name}\\t${x.status}`).join('\\n')],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ghost-user-results.txt';a.click();URL.revokeObjectURL(a.href);
+};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+setLen(4);
+</script>
+</body></html>
